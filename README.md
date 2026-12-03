@@ -10,7 +10,6 @@ filter class, and `GET /tasks/jpa-criteria` builds the same query by hand with t
 ## Table of Contents
 
 - [Requirements](#requirements)
-- [Spring Specification Tools 1.0.0 from source](#spring-specification-tools-100-from-source)
 - [Getting Started](#getting-started)
 - [Endpoints](#endpoints)
 - [Running the tests](#running-the-tests)
@@ -22,26 +21,6 @@ filter class, and `GET /tasks/jpa-criteria` builds the same query by hand with t
 - Docker (with Docker Compose), for the database and for the tests.
 
 The project uses Spring Boot 4, Hibernate 7, PostgreSQL 17 and Spring Specification Tools 1.0.0.
-
-## Spring Specification Tools 1.0.0 from source
-
-> **Temporary:** this section goes away once Spring Specification Tools 1.0.0 is released on Maven Central.
-
-Until then, install it in your local Maven repository from source, at the commit the CI uses (see
-`SPRING_SPECIFICATION_TOOLS_SHA` in [ci.yml](.github/workflows/ci.yml)):
-
-```shell
-git clone https://github.com/fagnerlima/spring-specification-tools.git
-cd spring-specification-tools
-git checkout 6af2d0657611b7c3d303401fee572e81141a4bb8
-./mvnw -B -ntp -DskipTests -Drevision=1.0.0 install
-```
-
-Maven never downloads a release again once it is in the local repository, so after 1.0.0 is released delete
-`~/.m2/repository/com/github/fagnerlima/spring-specification-tools/1.0.0` to use the published artifact.
-
-The Docker image build resolves its dependencies inside the container, so `docker compose up --build` only works once
-1.0.0 is on Maven Central. Until then, run the application with Maven as shown below.
 
 ## Getting Started
 
@@ -58,7 +37,7 @@ Or run it against a throwaway PostgreSQL started by Testcontainers, without Comp
 ./mvnw spring-boot:test-run
 ```
 
-Or run everything with Docker Compose (requires Spring Specification Tools 1.0.0 on Maven Central, see above):
+Or run everything with Docker Compose:
 
 ```shell
 docker compose up -d --build
