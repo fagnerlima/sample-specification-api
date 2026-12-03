@@ -17,10 +17,6 @@
   <properties>
     <java.version>21</java.version>
     <resource.delimiter>^</resource.delimiter>
-    <!--
-      1.0.0 is not on Maven Central yet: until it is, install it from source first (see README.md and
-      .github/workflows/ci.yml).
-    -->
     <spring-specification-tools.version>1.0.0</spring-specification-tools.version>
     <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
   </properties>
@@ -52,7 +48,7 @@
     </dependency>
 
     <dependency>
-      <groupId>com.github.fagnerlima</groupId>
+      <groupId>io.github.fagnerlima</groupId>
       <artifactId>spring-specification-tools</artifactId>
       <version>${spring-specification-tools.version}</version>
     </dependency>
