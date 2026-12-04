@@ -18,7 +18,7 @@
     <java.version>21</java.version>
     <resource.delimiter>^</resource.delimiter>
     <spring-specification-tools.version>1.0.0</spring-specification-tools.version>
-    <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
+    <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
   </properties>
 
   <dependencies>
